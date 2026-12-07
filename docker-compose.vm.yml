@@ -1,0 +1,112 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: mes-app
+    restart: unless-stopped
+    expose:
+      - "3000"
+    ports:
+      - "3006:3000"
+    environment:
+      NODE_ENV: production
+      DOCKER: "true"
+      DATABASE_URL: postgresql://mes:${POSTGRES_PASSWORD}@rtr-db:5432/mes?schema=public
+      REDIS_URL: redis://redis:6379
+      NEXTAUTH_URL: http://172.0.0.11:3006
+      NEXT_PUBLIC_APP_URL: http://172.0.0.11:3006
+      NEXTAUTH_SECRET: ${AUTH_SECRET}
+      AUTH_SECRET: ${AUTH_SECRET}
+      MES2_API_KEY: ${MES2_API_KEY}
+      CRON_SECRET: ${CRON_SECRET}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+      AUTH_SECURE_COOKIES: "false"
+      MES2_ALLOW_UNAUTHENTICATED: "true"
+      ZALO_BOT_URL: http://zalo-bot:3010
+      ZALO_BOT_TOKEN: ${ZALO_BOT_TOKEN}
+      REPORT_BOT_URL: http://meritronics_report_api:8000
+      REPORT_BOT_API_KEY: ${REPORT_BOT_API_KEY:-}
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["node /app/node_modules/prisma/build/index.js db push --skip-generate && node server.js"]
+    depends_on:
+      rtr-db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks: [mes-network]
+  zalo-bot:
+    build:
+      context: ./zalo-bot
+      dockerfile: Dockerfile
+    container_name: zalo-bot
+    restart: unless-stopped
+    shm_size: "1gb"
+    environment:
+      DATABASE_URL: postgresql://mes:${POSTGRES_PASSWORD}@rtr-db:5432/mes
+      ZALO_BOT_TOKEN: ${ZALO_BOT_TOKEN}
+      ZALO_PLATFORM_BOT_TOKEN: ${ZALO_PLATFORM_BOT_TOKEN:-}
+      ZALO_PLATFORM_WEBHOOK_SECRET: ${ZALO_PLATFORM_WEBHOOK_SECRET}
+      ZALO_TIMEZONE: Asia/Ho_Chi_Minh
+    volumes:
+      - zalo_bot_data:/data
+    depends_on:
+      rtr-db:
+        condition: service_healthy
+    networks: [mes-network]
+  caddy:
+    image: caddy:2-alpine
+    container_name: mes-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [app]
+    networks: [mes-network]
+  rtr-db:
+    image: postgres:15-alpine
+    container_name: mes-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mes
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: mes
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mes -d mes"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [mes-network]
+  redis:
+    image: redis:7-alpine
+    container_name: mes-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [mes-network]
+networks:
+  mes-network:
+volumes:
+  postgres_data:
+  redis_data:
+  caddy_data:
+  caddy_config:
+  zalo_bot_data:

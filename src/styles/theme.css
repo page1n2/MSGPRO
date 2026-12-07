@@ -1,0 +1,347 @@
+/* =============================================================================
+   MSG MRP - THEME CSS VARIABLES
+   Dark/Light mode color system
+   ============================================================================= */
+
+/* =============================================================================
+   LIGHT THEME (Default)
+   ============================================================================= */
+
+:root,
+.light {
+  /* Color scheme for native elements */
+  color-scheme: light;
+
+  /* Background colors - HIGH CONTRAST INDUSTRIAL */
+  --bg-primary: 255 255 255;      /* white */
+  --bg-secondary: 243 244 246;    /* slightly darker for contrast */
+  --bg-tertiary: 229 231 235;     /* stronger visual separation */
+  --bg-elevated: 255 255 255;     /* white */
+  --bg-overlay: 0 0 0;            /* for overlays */
+
+  /* Surface colors - BOLD SEPARATION */
+  --surface-1: 255 255 255;
+  --surface-2: 243 244 246;
+  --surface-3: 229 231 235;
+  --surface-4: 209 213 219;
+
+  /* Text colors - MAXIMUM CONTRAST */
+  --text-primary: 5 10 20;        /* near-pure black */
+  --text-secondary: 35 45 60;     /* bold secondary text */
+  --text-tertiary: 75 85 100;     /* strong readable tertiary */
+  --text-muted: 107 114 128;      /* gray-500 level - still legible */
+  --text-inverse: 255 255 255;    /* white */
+
+  /* Border colors - BOLD & DEFINED */
+  --border-primary: 185 190 200;  /* strong visible borders */
+  --border-secondary: 160 168 185; /* bolder secondary borders */
+  --border-focus: 36 145 99;      /* Prismy green for focus */
+
+  /* Primary colors (Prismy Green) */
+  --primary-50: 240 253 244;
+  --primary-100: 220 252 231;
+  --primary-200: 187 247 208;
+  --primary-300: 134 239 172;
+  --primary-400: 62 207 142;
+  --primary-500: 48 164 108;
+  --primary-600: 36 145 99;
+  --primary-700: 26 127 79;
+  --primary-800: 22 101 52;
+  --primary-900: 20 83 45;
+
+  /* Success colors (Green) */
+  --success-50: 240 253 244;
+  --success-100: 220 252 231;
+  --success-500: 34 197 94;
+  --success-600: 22 163 74;
+  --success-700: 21 128 61;
+
+  /* Warning colors (Amber) */
+  --warning-50: 255 251 235;
+  --warning-100: 254 243 199;
+  --warning-500: 245 158 11;
+  --warning-600: 217 119 6;
+  --warning-700: 180 83 9;
+
+  /* Danger colors (Red) */
+  --danger-50: 254 242 242;
+  --danger-100: 254 226 226;
+  --danger-500: 239 68 68;
+  --danger-600: 220 38 38;
+  --danger-700: 185 28 28;
+
+  /* Info colors (Cyan) */
+  --info-50: 236 254 255;
+  --info-100: 207 250 254;
+  --info-500: 6 182 212;
+  --info-600: 8 145 178;
+  --info-700: 14 116 144;
+
+  /* Shadows */
+  --shadow-color: 0 0 0;
+  --shadow-sm: 0 1px 2px 0 rgb(var(--shadow-color) / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(var(--shadow-color) / 0.1), 0 2px 4px -2px rgb(var(--shadow-color) / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(var(--shadow-color) / 0.1), 0 4px 6px -4px rgb(var(--shadow-color) / 0.1);
+  --shadow-xl: 0 20px 25px -5px rgb(var(--shadow-color) / 0.1), 0 8px 10px -6px rgb(var(--shadow-color) / 0.1);
+
+  /* Transitions */
+  --transition-duration: 200ms;
+  --transition-timing: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Sidebar - BOLD */
+  --sidebar-bg: 255 255 255;
+  --sidebar-border: 185 190 200;
+  --sidebar-item-hover: 229 231 235;
+  --sidebar-item-active: 220 252 231;
+
+  /* Cards - BOLD */
+  --card-bg: 255 255 255;
+  --card-border: 185 190 200;
+  --card-hover: 235 237 242;
+
+  /* Inputs - BOLD */
+  --input-bg: 255 255 255;
+  --input-border: 160 168 185;
+  --input-focus-ring: 36 145 99;
+  --input-placeholder: 107 114 128;
+
+  /* Tables - BOLD */
+  --table-header-bg: 229 231 235;
+  --table-row-hover: 235 237 242;
+  --table-border: 185 190 200;
+
+  /* Shadows - BOLD & DEFINED */
+  --shadow-color: 0 0 0;
+  --shadow-sm: 0 1px 2px 0 rgb(var(--shadow-color) / 0.1);
+  --shadow-md: 0 4px 6px -1px rgb(var(--shadow-color) / 0.15), 0 2px 4px -2px rgb(var(--shadow-color) / 0.12);
+  --shadow-lg: 0 10px 15px -3px rgb(var(--shadow-color) / 0.15), 0 4px 6px -4px rgb(var(--shadow-color) / 0.12);
+  --shadow-xl: 0 20px 25px -5px rgb(var(--shadow-color) / 0.15), 0 8px 10px -6px rgb(var(--shadow-color) / 0.12);
+}
+
+/* =============================================================================
+   DARK THEME
+   ============================================================================= */
+
+.dark {
+  /* Color scheme for native elements */
+  color-scheme: dark;
+
+  /* Background colors - Prismy warm dark */
+  --bg-primary: 8 9 10;           /* Prismy #08090a */
+  --bg-secondary: 28 28 28;       /* warmer */
+  --bg-tertiary: 42 42 42;
+  --bg-elevated: 28 28 28;
+  --bg-overlay: 0 0 0;
+
+  /* Surface colors - Prismy warm */
+  --surface-1: 8 9 10;
+  --surface-2: 28 28 28;
+  --surface-3: 42 42 42;
+  --surface-4: 64 64 64;
+
+  /* Text colors - NEUTRAL */
+  --text-primary: 250 250 250;    /* neutral-50 */
+  --text-secondary: 212 212 212;  /* neutral-300 */
+  --text-tertiary: 163 163 163;   /* neutral-400 */
+  --text-muted: 115 115 115;      /* neutral-500 */
+  --text-inverse: 10 10 10;       /* neutral-950 */
+
+  /* Border colors - Prismy */
+  --border-primary: 42 42 42;
+  --border-secondary: 64 64 64;
+  --border-focus: 62 207 142;     /* Prismy green */
+
+  /* Primary colors (Prismy Green) */
+  --primary-50: 20 83 45;
+  --primary-100: 22 101 52;
+  --primary-200: 21 128 61;
+  --primary-300: 48 164 108;
+  --primary-400: 62 207 142;
+  --primary-500: 78 222 128;
+  --primary-600: 134 239 172;
+  --primary-700: 187 247 208;
+  --primary-800: 220 252 231;
+  --primary-900: 240 253 244;
+
+  /* Success colors */
+  --success-50: 21 128 61;
+  --success-100: 22 163 74;
+  --success-500: 34 197 94;
+  --success-600: 74 222 128;
+  --success-700: 134 239 172;
+
+  /* Warning colors */
+  --warning-50: 120 53 15;
+  --warning-100: 146 64 14;
+  --warning-500: 245 158 11;
+  --warning-600: 251 191 36;
+  --warning-700: 253 224 71;
+
+  /* Danger colors */
+  --danger-50: 127 29 29;
+  --danger-100: 153 27 27;
+  --danger-500: 239 68 68;
+  --danger-600: 248 113 113;
+  --danger-700: 252 165 165;
+
+  /* Info colors */
+  --info-50: 14 116 144;
+  --info-100: 8 145 178;
+  --info-500: 6 182 212;
+  --info-600: 34 211 238;
+  --info-700: 103 232 249;
+
+  /* Shadows (more subtle in dark mode) */
+  --shadow-color: 0 0 0;
+  --shadow-sm: 0 1px 2px 0 rgb(var(--shadow-color) / 0.3);
+  --shadow-md: 0 4px 6px -1px rgb(var(--shadow-color) / 0.4), 0 2px 4px -2px rgb(var(--shadow-color) / 0.3);
+  --shadow-lg: 0 10px 15px -3px rgb(var(--shadow-color) / 0.4), 0 4px 6px -4px rgb(var(--shadow-color) / 0.3);
+  --shadow-xl: 0 20px 25px -5px rgb(var(--shadow-color) / 0.5), 0 8px 10px -6px rgb(var(--shadow-color) / 0.4);
+
+  /* Sidebar - Prismy warm */
+  --sidebar-bg: 28 28 28;
+  --sidebar-border: 42 42 42;
+  --sidebar-item-hover: 35 35 35;
+  --sidebar-item-active: 42 42 42;
+
+  /* Cards - Prismy warm */
+  --card-bg: 35 35 35;
+  --card-border: 42 42 42;
+  --card-hover: 42 42 42;
+
+  /* Inputs - Prismy warm */
+  --input-bg: 28 28 28;
+  --input-border: 64 64 64;
+  --input-focus-ring: 62 207 142;
+  --input-placeholder: 115 115 115; /* neutral-500 */
+
+  /* Tables - Prismy warm */
+  --table-header-bg: 28 28 28;
+  --table-row-hover: 42 42 42;
+  --table-border: 42 42 42;
+}
+
+/* =============================================================================
+   UTILITY CLASSES
+   ============================================================================= */
+
+/* Backgrounds */
+.bg-theme-primary { background-color: rgb(var(--bg-primary)); }
+.bg-theme-secondary { background-color: rgb(var(--bg-secondary)); }
+.bg-theme-tertiary { background-color: rgb(var(--bg-tertiary)); }
+.bg-theme-elevated { background-color: rgb(var(--bg-elevated)); }
+
+.bg-surface-1 { background-color: rgb(var(--surface-1)); }
+.bg-surface-2 { background-color: rgb(var(--surface-2)); }
+.bg-surface-3 { background-color: rgb(var(--surface-3)); }
+.bg-surface-4 { background-color: rgb(var(--surface-4)); }
+
+/* Text */
+.text-theme-primary { color: rgb(var(--text-primary)); }
+.text-theme-secondary { color: rgb(var(--text-secondary)); }
+.text-theme-tertiary { color: rgb(var(--text-tertiary)); }
+.text-theme-muted { color: rgb(var(--text-muted)); }
+
+/* Borders */
+.border-theme-primary { border-color: rgb(var(--border-primary)); }
+.border-theme-secondary { border-color: rgb(var(--border-secondary)); }
+
+/* Cards */
+.card-theme {
+  background-color: rgb(var(--card-bg));
+  border-color: rgb(var(--card-border));
+}
+
+.card-theme:hover {
+  background-color: rgb(var(--card-hover));
+}
+
+/* Inputs */
+.input-theme {
+  background-color: rgb(var(--input-bg));
+  border-color: rgb(var(--input-border));
+}
+
+.input-theme:focus {
+  --tw-ring-color: rgb(var(--input-focus-ring));
+}
+
+.input-theme::placeholder {
+  color: rgb(var(--input-placeholder));
+}
+
+/* Sidebar */
+.sidebar-theme {
+  background-color: rgb(var(--sidebar-bg));
+  border-color: rgb(var(--sidebar-border));
+}
+
+.sidebar-item-theme:hover {
+  background-color: rgb(var(--sidebar-item-hover));
+}
+
+.sidebar-item-theme.active {
+  background-color: rgb(var(--sidebar-item-active));
+}
+
+/* Tables */
+.table-theme th {
+  background-color: rgb(var(--table-header-bg));
+}
+
+.table-theme tr:hover {
+  background-color: rgb(var(--table-row-hover));
+}
+
+.table-theme td,
+.table-theme th {
+  border-color: rgb(var(--table-border));
+}
+
+/* =============================================================================
+   TRANSITION CLASSES
+   ============================================================================= */
+
+/* Theme transition for smooth color changes */
+.theme-transition,
+.theme-transition * {
+  transition-property: color, background-color, border-color, fill, stroke, opacity, box-shadow;
+  transition-duration: var(--transition-duration);
+  transition-timing-function: var(--transition-timing);
+}
+
+/* Disable transitions on theme change (optional) */
+.no-transition,
+.no-transition * {
+  transition: none !important;
+}
+
+/* =============================================================================
+   SKELETON LOADING (Theme-aware)
+   ============================================================================= */
+
+.skeleton-theme {
+  background: linear-gradient(
+    90deg,
+    rgb(var(--surface-2)) 25%,
+    rgb(var(--surface-3)) 50%,
+    rgb(var(--surface-2)) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes skeleton-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Theme toggle skeleton */
+.theme-toggle-skeleton {
+  background-color: rgb(var(--surface-3));
+  border-radius: 9999px;
+}
+
+.theme-toggle-skeleton.sm { width: 2rem; height: 2rem; }
+.theme-toggle-skeleton.md { width: 2.5rem; height: 2.5rem; }
+.theme-toggle-skeleton.lg { width: 3rem; height: 3rem; }

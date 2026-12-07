@@ -1,0 +1,17 @@
+warehouse.id.vn, MRP.MERITRONICS.VN {
+  encode gzip zstd
+  handle /api/zalo-bot/webhook {
+    reverse_proxy zalo-bot:3010
+  }
+  handle_path /api/zalo-report/* {
+    reverse_proxy meritronics_report_api:8000
+  }
+  handle {
+    reverse_proxy app:3000
+  }
+  header {
+    X-Content-Type-Options nosniff
+    X-Frame-Options SAMEORIGIN
+    Referrer-Policy strict-origin-when-cross-origin
+  }
+}
